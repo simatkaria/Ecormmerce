@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FurniHaven — Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">FurniHaven</div>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="index.html#products">Shop</a>
+        <a href="index.html#office">Office</a>
+        <a href="about.html">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <input class="search" placeholder="Search products..." id="searchInput" aria-label="Search products"/>
+        <a class="cart-link" href="cart.html">Cart (<span id="cartCount">0</span>)</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <h1>Comfort & Style for Home and Office</h1>
+          <p>Quality furniture delivered — modern, ergonomic and affordable.</p>
+          <a class="btn" href="#products.html">Shop Now</a>
+        </div>
+        <img src="images/livingroom.jpg" width="500">
+      </div>
+    </section>
+
+    <section id="products" class="container products-section">
+      <h2>Featured Products</h2>
+      <div id="productGrid" class="product-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="office" class="container category-section">
+      <h3>Office Picks</h3>
+      <p>Ergonomic desks and chairs for better productivity.</p>
+    </section>
+
+    <section id="home" class="container category-section">
+      <h3>Home Collection</h3>
+      <p>Comfortable sofas, stylish tables and storage solutions.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+  <section id="contact" class="contact-section">
+  <h2>Contact Us</h2>
+  <p>We’d love to hear from you!</p>
+
+  <p>
+    📞 Phone:
+    <a href="tel:+254712345678">+254 712 345 678</a><br>
+
+    📧 Email:
+    <a href="mailto:furnihaven@gmail.com">furnihaven@gmail.com</a><br>
+
+    💬 WhatsApp:
+    <a href="https://wa.me/254712345678" target="_blank">
+      Chat on WhatsApp
+    </a>
+  </p>
+</section>
+
+
+  <script src="script.js"></script>
+  <script>
+    // quick init: render products on index only
+    if (document.getElementById('productGrid')) renderProductGrid();
+    // update cart count
+    updateCartCount();
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // search box behavior
+    const search = document.getElementById('searchInput');
+    if (search) {
+      search.addEventListener('input', ()=> {
+        renderProductGrid(search.value.trim());
+      });
+    }
+  </script>
+</body>
+</html>
+
